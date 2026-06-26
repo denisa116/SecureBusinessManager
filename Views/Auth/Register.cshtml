@@ -1,0 +1,86 @@
+﻿@model SecureBusinessManager.Models.RegisterViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Înregistrare - SecureBusinessManager</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="auth-body">
+    <main class="auth-page">
+        <section class="auth-card">
+            <div class="auth-brand">
+                <div class="brand-icon">S</div>
+                <div>
+                    <div class="brand-name dark">SecureBusinessManager</div>
+                    <div class="brand-subtitle">Sistem economic securizat</div>
+                </div>
+            </div>
+
+            <div class="auth-heading">
+                <h1>Creare cont</h1>
+                <p>Completează datele pentru a crea un utilizator nou în aplicație.</p>
+            </div>
+
+            <form asp-controller="Auth" asp-action="Register" method="post" class="app-form">
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label asp-for="FullName"></label>
+                    <input asp-for="FullName" placeholder="Ex: Administrator Sistem" />
+                    <span asp-validation-for="FullName"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Username"></label>
+                    <input asp-for="Username" placeholder="Ex: admin" />
+                    <span asp-validation-for="Username"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" placeholder="Ex: admin@securebusiness.ro" />
+                    <span asp-validation-for="Email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Password"></label>
+                    <input asp-for="Password" placeholder="Introdu parola" />
+                    <span asp-validation-for="Password"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ConfirmPassword"></label>
+                    <input asp-for="ConfirmPassword" placeholder="Confirmă parola" />
+                    <span asp-validation-for="ConfirmPassword"></span>
+                </div>
+
+                <button type="submit" class="primary-button auth-button">Creează cont</button>
+            </form>
+
+            <div class="auth-footer">
+                Ai deja cont?
+                <a asp-controller="Auth" asp-action="Login">Autentifică-te</a>
+            </div>
+        </section>
+
+        <section class="auth-side">
+            <div class="auth-side-card">
+                <div class="hero-badge">Control acces</div>
+                <h2>Autentificare cu parole hash-uite și roluri de utilizator</h2>
+                <p>
+                    Conturile sunt salvate în baza de date, iar parolele sunt stocate prin hashing cu salt.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <partial name="_ValidationScriptsPartial" />
+</body>
+</html>

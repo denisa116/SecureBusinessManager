@@ -1,0 +1,143 @@
+﻿@model List<SecureBusinessManager.Models.AppUser>
+
+@{
+    ViewData["Title"] = "Utilizatori";
+    ViewData["PageTitle"] = "Administrare utilizatori";
+
+    var totalUsers = Model.Count;
+    var adminUsers = Model.Count(user => user.Role == "Admin");
+    var normalUsers = Model.Count(user => user.Role == "User");
+    var activeUsers = Model.Count(user => user.IsActive);
+}
+
+<div class="page-grid">
+    <section class="section-header-card">
+        <div>
+            <div class="section-badge">Control acces</div>
+            <h2>Administrare utilizatori</h2>
+            <p>
+                Această pagină permite vizualizarea conturilor existente, a rolurilor și a statusului fiecărui utilizator.
+            </p>
+        </div>
+
+        <a class="primary-button small-button action-link" asp-controller="Auth" asp-action="Register">Utilizator nou</a>
+    </section>
+
+    @if (TempData["UserMessage"] != null)
+    {
+        <section class="notice-card">
+            @TempData["UserMessage"]
+        </section>
+    }
+
+    <section class="stats-row">
+        <div class="stat-card">
+            <div class="stat-label">Utilizatori total</div>
+            <div class="stat-value">@totalUsers</div>
+            <div class="stat-trend positive">Conturi înregistrate</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Administratori</div>
+            <div class="stat-value">@adminUsers</div>
+            <div class="stat-trend warning">Acces complet</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Utilizatori standard</div>
+            <div class="stat-value">@normalUsers</div>
+            <div class="stat-trend positive">Acces economic</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Conturi active</div>
+            <div class="stat-value">@activeUsers</div>
+            <div class="stat-trend positive">Autentificare permisă</div>
+        </div>
+    </section>
+
+    <section class="table-card">
+        <div class="table-header">
+            <div>
+                <h3>Listă utilizatori</h3>
+                <p>Conturi salvate în baza de date</p>
+            </div>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nume complet</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                    <th>Status</th>
+                    <th>Încercări eșuate</th>
+                    <th>Ultima încercare eșuată</th>
+                    <th>Data creării</th>
+                    <th>Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var user in Model)
+                    {
+                        <tr>
+                            <td>@user.FullName</td>
+                            <td>@user.Username</td>
+                            <td>@user.Email</td>
+                            <td>
+                                <span class="badge @(user.Role == "Admin" ? "warning-bg" : "success")">
+                                    @user.Role
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge @(user.IsActive ? "success" : "danger-bg")">
+                                    @(user.IsActive ? "Activ" : "Blocat")
+                                </span>
+                            </td>
+                            <td>@user.FailedLoginAttempts</td>
+                            <td>
+                                @(user.LastFailedLoginAt.HasValue
+                                                        ? user.LastFailedLoginAt.Value.ToString("dd.MM.yyyy HH:mm")
+                                                        : "-")
+                            </td>
+                            <td>@user.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                <div class="table-actions">
+                                    @if (user.Username == User.Identity?.Name)
+                                    {
+                                        <span class="table-button disabled">Cont curent</span>
+                                    }
+                                    else
+                                    {
+                                        <form asp-controller="Home" asp-action="ToggleUserStatus" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@user.Id" />
+
+                                            @if (user.IsActive)
+                                            {
+                                                <button type="submit" class="table-button delete">Blochează</button>
+                                            }
+                                            else
+                                            {
+                                                <button type="submit" class="table-button edit">Deblochează</button>
+                                            }
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="9">Nu există utilizatori înregistrați.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+</div>

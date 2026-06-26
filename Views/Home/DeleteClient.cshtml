@@ -1,0 +1,58 @@
+﻿@model SecureBusinessManager.Models.Client
+
+@{
+    ViewData["Title"] = "Ștergere client";
+    ViewData["PageTitle"] = "Ștergere client";
+}
+
+<div class="form-page">
+    <section class="section-header-card danger-zone">
+        <div>
+            <div class="section-badge danger-badge">Confirmare ștergere</div>
+            <h2>Sigur vrei să ștergi acest client?</h2>
+            <p>
+                Această acțiune va elimina clientul din baza de date. Operația trebuie confirmată înainte de aplicare.
+            </p>
+        </div>
+
+        <a class="secondary-button action-link" asp-controller="Home" asp-action="Clients">Înapoi la listă</a>
+    </section>
+
+    <section class="details-card">
+        <div class="details-row">
+            <span>Nume client</span>
+            <strong>@Model.Name</strong>
+        </div>
+
+        <div class="details-row">
+            <span>Email</span>
+            <strong>@Model.Email</strong>
+        </div>
+
+        <div class="details-row">
+            <span>Telefon</span>
+            <strong>@Model.Phone</strong>
+        </div>
+
+        <div class="details-row">
+            <span>Status</span>
+            <strong>@Model.Status</strong>
+        </div>
+
+        <div class="details-row">
+            <span>Valoare contracte</span>
+            <strong>@Model.ContractValue.ToString("N2") RON</strong>
+        </div>
+
+        <form asp-controller="Home" asp-action="ConfirmDeleteClient" method="post" class="delete-form">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="form-actions">
+                <a class="secondary-button action-link" asp-controller="Home" asp-action="Clients">Anulează</a>
+                <button type="submit" class="danger-button">Șterge definitiv</button>
+            </div>
+        </form>
+    </section>
+</div>

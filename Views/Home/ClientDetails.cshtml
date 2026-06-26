@@ -1,0 +1,93 @@
+﻿@model SecureBusinessManager.Models.Client
+
+@{
+    ViewData["Title"] = "Detalii client";
+    ViewData["PageTitle"] = "Detalii client";
+}
+
+<div class="form-page">
+    <section class="section-header-card">
+        <div>
+            <div class="section-badge">Profil client</div>
+            <h2>@Model.Name</h2>
+            <p>
+                Informații complete despre clientul selectat și valoarea economică asociată acestuia.
+            </p>
+        </div>
+
+        <div class="header-actions">
+            <a class="secondary-button action-link" asp-controller="Home" asp-action="Clients">Înapoi</a>
+            <a class="primary-button small-button action-link" asp-controller="Home" asp-action="EditClient" asp-route-id="@Model.Id">Editează</a>
+        </div>
+    </section>
+
+    <section class="client-profile-grid">
+        <div class="details-card">
+            <div class="details-row">
+                <span>Nume client</span>
+                <strong>@Model.Name</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Email</span>
+                <strong>@Model.Email</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Telefon</span>
+                <strong>@Model.Phone</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Status</span>
+                <strong>@Model.Status</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Valoare contracte</span>
+                <strong>@Model.ContractValue.ToString("N2") RON</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Data înregistrării</span>
+                <strong>@Model.CreatedAt.ToString("dd.MM.yyyy")</strong>
+            </div>
+        </div>
+
+        <div class="panel dark-panel">
+            <div class="panel-header light">
+                <div>
+                    <h3>Evaluare client</h3>
+                    <p>Indicatori economici simulați</p>
+                </div>
+            </div>
+
+            <div class="security-metrics">
+                <div>
+                    <span>Facturi asociate</span>
+                    <strong>4</strong>
+                </div>
+                <div>
+                    <span>Tranzacții</span>
+                    <strong>9</strong>
+                </div>
+                <div>
+                    <span>Risc comercial</span>
+                    <strong>Scăzut</strong>
+                </div>
+            </div>
+
+            <div class="ai-box">
+                <div class="ai-circle">
+                    <span>SB</span>
+                </div>
+                <div>
+                    <div class="ai-title">Client monitorizat</div>
+                    <div class="ai-text">
+                        Activitatea acestui client va putea fi corelată cu facturile, tranzacțiile și evenimentele de securitate.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

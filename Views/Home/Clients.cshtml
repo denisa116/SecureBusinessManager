@@ -1,0 +1,76 @@
+﻿@model List<SecureBusinessManager.Models.Client>
+
+@{
+    ViewData["Title"] = "Clienți";
+    ViewData["PageTitle"] = "Management clienți";
+}
+
+<div class="page-grid">
+    <section class="section-header-card">
+        <div>
+            <div class="section-badge">Modul economic</div>
+            <h2>Administrarea clienților</h2>
+            <p>
+                Această zonă permite adăugarea, modificarea și urmărirea clienților companiei în baza de date.
+            </p>
+        </div>
+
+        <a class="primary-button small-button action-link" asp-controller="Home" asp-action="CreateClient">Client nou</a>
+    </section>
+
+    <section class="table-card">
+        <div class="table-header">
+            <div>
+                <h3>Listă clienți</h3>
+                <p>Clienți înregistrați în platformă</p>
+            </div>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nume client</th>
+                    <th>Email</th>
+                    <th>Telefon</th>
+                    <th>Status</th>
+                    <th>Valoare contracte</th>
+                    <th>Data înregistrării</th>
+                    <th>Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var client in Model)
+                    {
+                        <tr>
+                            <td>@client.Name</td>
+                            <td>@client.Email</td>
+                            <td>@client.Phone</td>
+                            <td>
+                                <span class="badge @(client.Status == "Activ" ? "success" : "warning-bg")">
+                                    @client.Status
+                                </span>
+                            </td>
+                            <td>@client.ContractValue.ToString("N2") RON</td>
+                            <td>@client.CreatedAt.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                <div class="table-actions">
+                                    <a class="table-button details" asp-controller="Home" asp-action="ClientDetails" asp-route-id="@client.Id">Detalii</a>
+                                    <a class="table-button edit" asp-controller="Home" asp-action="EditClient" asp-route-id="@client.Id">Editează</a>
+                                    <a class="table-button delete" asp-controller="Home" asp-action="DeleteClient" asp-route-id="@client.Id">Șterge</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7">Nu există clienți înregistrați momentan.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+</div>

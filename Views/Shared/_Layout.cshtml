@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SecureBusinessManager</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">S</div>
+                <div>
+                    <div class="brand-name">SecureBusinessManager</div>
+                    <div class="brand-subtitle">Smart Business Security</div>
+                </div>
+            </div>
+
+            @{
+                var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+            }
+
+            <nav class="menu">
+                <a class="menu-item @(currentAction == "Index" ? "active" : "")" asp-controller="Home" asp-action="Index">
+                    <span>⌂</span>
+                    Dashboard
+                </a>
+
+                <a class="menu-item @(currentAction == "Clients" ? "active" : "")" asp-controller="Home" asp-action="Clients">
+                    <span>◉</span>
+                    Clienți
+                </a>
+
+                <a class="menu-item @(currentAction == "Invoices" ? "active" : "")" asp-controller="Home" asp-action="Invoices">
+                    <span>▣</span>
+                    Facturi
+                </a>
+
+                <a class="menu-item @(currentAction == "Transactions" ? "active" : "")" asp-controller="Home" asp-action="Transactions">
+                    <span>◇</span>
+                    Tranzacții
+                </a>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="menu-item @(currentAction == "Users" ? "active" : "")" asp-controller="Home" asp-action="Users">
+                        <span>●</span>
+                        Utilizatori
+                    </a>
+
+                    <a class="menu-item @(currentAction == "Security" ? "active" : "")" asp-controller="Home" asp-action="Security">
+                        <span>▲</span>
+                        Securitate
+                    </a>
+
+                    <a class="menu-item @(currentAction == "AiAnalysis" ? "active" : "")" asp-controller="Home" asp-action="AiAnalysis">
+                        <span>✦</span>
+                        Analiză AI
+                    </a>
+                }
+
+                <a class="menu-item" asp-controller="Auth" asp-action="Logout">
+                    <span>↪</span>
+                    Logout
+                </a>
+            </nav>
+
+            <div class="sidebar-card">
+                <div class="sidebar-card-title">Status sistem</div>
+                <div class="status-line">
+                    <span class="status-dot"></span>
+                    Activ
+                </div>
+                <div class="sidebar-card-text">Monitorizarea autentificărilor este pornită.</div>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="page-kicker">Platformă securizată</div>
+                    <h1>@ViewData["PageTitle"]</h1>
+                </div>
+
+                <div class="user-box">
+                    <div class="user-info">
+                        <div class="user-name">@User.FindFirst("FullName")?.Value</div>
+                        <div class="user-role">@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</div>
+                    </div>
+                    <div class="avatar">@User.Identity?.Name?.Substring(0, 1).ToUpper()</div>
+                </div>
+            </header>
+
+            <section class="content">
+                @RenderBody()
+            </section>
+        </main>
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

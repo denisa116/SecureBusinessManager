@@ -1,0 +1,74 @@
+﻿@model SecureBusinessManager.Models.Client
+
+@{
+    ViewData["Title"] = "Editare client";
+    ViewData["PageTitle"] = "Editare client";
+}
+
+<div class="form-page">
+    <section class="section-header-card">
+        <div>
+            <div class="section-badge">Actualizare date</div>
+            <h2>Editare client</h2>
+            <p>
+                Modifică informațiile clientului selectat. Schimbările vor fi salvate în baza de date.
+            </p>
+        </div>
+
+        <a class="secondary-button action-link" asp-controller="Home" asp-action="Clients">Înapoi la listă</a>
+    </section>
+
+    <section class="form-card">
+        <form asp-controller="Home" asp-action="EditClient" method="post" class="app-form">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="CreatedAt" />
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label asp-for="Name"></label>
+                    <input asp-for="Name" placeholder="Ex: Atlas Consulting" />
+                    <span asp-validation-for="Name"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" placeholder="Ex: contact@firma.ro" />
+                    <span asp-validation-for="Email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Phone"></label>
+                    <input asp-for="Phone" placeholder="Ex: 0742 110 320" />
+                    <span asp-validation-for="Phone"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Status"></label>
+                    <select asp-for="Status">
+                        <option value="Activ">Activ</option>
+                        <option value="Verificare">Verificare</option>
+                        <option value="Inactiv">Inactiv</option>
+                    </select>
+                    <span asp-validation-for="Status"></span>
+                </div>
+
+                <div class="form-group full-width">
+                    <label asp-for="ContractValue"></label>
+                    <input asp-for="ContractValue" type="number" step="0.01" placeholder="Ex: 18500" />
+                    <span asp-validation-for="ContractValue"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a class="secondary-button action-link" asp-controller="Home" asp-action="Clients">Anulează</a>
+                <button type="submit" class="primary-button submit-button">Salvează modificările</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

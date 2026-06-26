@@ -1,0 +1,85 @@
+﻿@model SecureBusinessManager.Models.Invoice
+
+@{
+    ViewData["Title"] = "Factură nouă";
+    ViewData["PageTitle"] = "Adăugare factură";
+}
+
+<div class="form-page">
+    <section class="section-header-card">
+        <div>
+            <div class="section-badge">Document financiar</div>
+            <h2>Înregistrare factură</h2>
+            <p>
+                Completează informațiile facturii și selectează clientul asociat din baza de date.
+            </p>
+        </div>
+
+        <a class="secondary-button action-link" asp-controller="Home" asp-action="Invoices">Înapoi la facturi</a>
+    </section>
+
+    <section class="form-card">
+        <form asp-controller="Home" asp-action="CreateInvoice" method="post" class="app-form">
+            @Html.AntiForgeryToken()
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label asp-for="InvoiceNumber"></label>
+                    <input asp-for="InvoiceNumber" placeholder="Ex: INV-1043" />
+                    <span asp-validation-for="InvoiceNumber"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ClientId"></label>
+                    <select asp-for="ClientId" asp-items="ViewBag.Clients">
+                        <option value="">Alege clientul</option>
+                    </select>
+                    <span asp-validation-for="ClientId"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="IssueDate"></label>
+                    <input asp-for="IssueDate" type="date" min="2000-01-01" max="2100-12-31" />
+                    <span asp-validation-for="IssueDate"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="DueDate"></label>
+                    <input asp-for="DueDate" type="date" min="2000-01-01" max="2100-12-31" />
+                    <span asp-validation-for="DueDate"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Amount"></label>
+                    <input asp-for="Amount" type="number" step="0.01" placeholder="Ex: 4800" />
+                    <span asp-validation-for="Amount"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Status"></label>
+                    <select asp-for="Status">
+                        <option value="În așteptare">În așteptare</option>
+                        <option value="Plătită">Plătită</option>
+                        <option value="Restantă">Restantă</option>
+                    </select>
+                    <span asp-validation-for="Status"></span>
+                </div>
+
+                <div class="form-group full-width">
+                    <label asp-for="Description"></label>
+                    <input asp-for="Description" placeholder="Ex: Servicii consultanță business" />
+                    <span asp-validation-for="Description"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a class="secondary-button action-link" asp-controller="Home" asp-action="Invoices">Anulează</a>
+                <button type="submit" class="primary-button submit-button">Salvează factura</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

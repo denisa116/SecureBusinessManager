@@ -1,0 +1,93 @@
+﻿@model SecureBusinessManager.Models.Transaction
+
+@{
+    ViewData["Title"] = "Detalii tranzacție";
+    ViewData["PageTitle"] = "Detalii tranzacție";
+}
+
+<div class="form-page">
+    <section class="section-header-card">
+        <div>
+            <div class="section-badge">Operațiune financiară</div>
+            <h2>@Model.Type - @Model.Amount.ToString("N2") RON</h2>
+            <p>
+                Informații complete despre tranzacția selectată și clientul asociat acesteia.
+            </p>
+        </div>
+
+        <div class="header-actions">
+            <a class="secondary-button action-link" asp-controller="Home" asp-action="Transactions">Înapoi</a>
+            <a class="primary-button small-button action-link" asp-controller="Home" asp-action="EditTransaction" asp-route-id="@Model.Id">Editează</a>
+        </div>
+    </section>
+
+    <section class="client-profile-grid">
+        <div class="details-card">
+            <div class="details-row">
+                <span>Client</span>
+                <strong>@Model.Client?.Name</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Tip tranzacție</span>
+                <strong>@Model.Type</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Valoare</span>
+                <strong>@Model.Amount.ToString("N2") RON</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Data tranzacției</span>
+                <strong>@Model.TransactionDate.ToString("dd.MM.yyyy")</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Status</span>
+                <strong>@Model.Status</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Descriere</span>
+                <strong>@Model.Description</strong>
+            </div>
+        </div>
+
+        <div class="panel dark-panel">
+            <div class="panel-header light">
+                <div>
+                    <h3>Evaluare tranzacție</h3>
+                    <p>Indicator operațional</p>
+                </div>
+            </div>
+
+            <div class="security-metrics">
+                <div>
+                    <span>Tip operațiune</span>
+                    <strong>@Model.Type</strong>
+                </div>
+                <div>
+                    <span>Status</span>
+                    <strong>@Model.Status</strong>
+                </div>
+                <div>
+                    <span>Valoare</span>
+                    <strong>@Model.Amount.ToString("N0") RON</strong>
+                </div>
+            </div>
+
+            <div class="ai-box">
+                <div class="ai-circle">
+                    <span>TR</span>
+                </div>
+                <div>
+                    <div class="ai-title">Tranzacție monitorizată</div>
+                    <div class="ai-text">
+                        Operațiunile financiare pot fi corelate ulterior cu facturile, clienții și rapoartele de risc.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

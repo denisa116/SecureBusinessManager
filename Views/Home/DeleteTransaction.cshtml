@@ -1,0 +1,58 @@
+﻿@model SecureBusinessManager.Models.Transaction
+
+@{
+    ViewData["Title"] = "Ștergere tranzacție";
+    ViewData["PageTitle"] = "Ștergere tranzacție";
+}
+
+<div class="form-page">
+    <section class="section-header-card danger-zone">
+        <div>
+            <div class="section-badge danger-badge">Confirmare ștergere</div>
+            <h2>Sigur vrei să ștergi această tranzacție?</h2>
+            <p>
+                Această acțiune va elimina tranzacția din baza de date. Operația trebuie confirmată înainte de aplicare.
+            </p>
+        </div>
+
+        <a class="secondary-button action-link" asp-controller="Home" asp-action="Transactions">Înapoi la tranzacții</a>
+    </section>
+
+    <section class="details-card">
+        <div class="details-row">
+            <span>Client</span>
+            <strong>@Model.Client?.Name</strong>
+        </div>
+
+        <div class="details-row">
+            <span>Tip tranzacție</span>
+            <strong>@Model.Type</strong>
+        </div>
+
+        <div class="details-row">
+            <span>Valoare</span>
+            <strong>@Model.Amount.ToString("N2") RON</strong>
+        </div>
+
+        <div class="details-row">
+            <span>Data tranzacției</span>
+            <strong>@Model.TransactionDate.ToString("dd.MM.yyyy")</strong>
+        </div>
+
+        <div class="details-row">
+            <span>Status</span>
+            <strong>@Model.Status</strong>
+        </div>
+
+        <form asp-controller="Home" asp-action="ConfirmDeleteTransaction" method="post" class="delete-form">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="form-actions">
+                <a class="secondary-button action-link" asp-controller="Home" asp-action="Transactions">Anulează</a>
+                <button type="submit" class="danger-button">Șterge definitiv</button>
+            </div>
+        </form>
+    </section>
+</div>

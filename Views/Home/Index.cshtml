@@ -1,0 +1,137 @@
+﻿@model SecureBusinessManager.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["PageTitle"] = "Dashboard general";
+}
+
+<div class="dashboard-grid">
+    <section class="hero-card">
+        <div>
+            <div class="hero-badge">Platformă economică securizată</div>
+            <h2>Management economic, audit de securitate și analiză comportamentală</h2>
+            <p>
+                Aplicația centralizează clienții, facturile, tranzacțiile și evenimentele de securitate,
+                oferind indicatori calculați automat pe baza datelor salvate în sistem.
+            </p>
+        </div>
+
+        <div class="hero-panel">
+            <div class="hero-panel-label">Alerte risc ridicat</div>
+            <div class="risk-value">@Model.HighRiskLogsCount</div>
+            <div class="risk-status">Evenimente critice detectate</div>
+        </div>
+    </section>
+
+    <section class="stats-row">
+        <div class="stat-card">
+            <div class="stat-label">Venituri lunare</div>
+            <div class="stat-value">@Model.MonthlyIncome.ToString("N2") RON</div>
+            <div class="stat-trend positive">Încasări confirmate luna curentă</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Facturi active</div>
+            <div class="stat-value">@Model.InvoicesCount</div>
+            <div class="stat-trend warning">@Model.PendingInvoicesValue.ToString("N2") RON în așteptare</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Clienți înregistrați</div>
+            <div class="stat-value">@Model.ClientsCount</div>
+            <div class="stat-trend positive">Date salvate în baza de date</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Tranzacții</div>
+            <div class="stat-value">@Model.TransactionsCount</div>
+            <div class="stat-trend positive">Operațiuni financiare monitorizate</div>
+        </div>
+    </section>
+
+    <section class="lower-grid">
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Evenimente recente</h3>
+                    <p>Ultimele acțiuni înregistrate în logurile de securitate</p>
+                </div>
+                <span>Live</span>
+            </div>
+
+            <div class="activity-list">
+                @if (Model.RecentSecurityLogs.Any())
+                {
+                    foreach (var log in Model.RecentSecurityLogs)
+                    {
+                        <div class="activity-item">
+                            <div class="activity-icon @(log.RiskLevel == "Ridicat" ? "security" : log.RiskLevel == "Mediu" ? "transaction" : "client")">
+                                @(log.RiskLevel == "Ridicat" ? "!" : log.RiskLevel == "Mediu" ? "M" : "S")
+                            </div>
+
+                            <div>
+                                <div class="activity-title">@log.EventType</div>
+                                <div class="activity-meta">@log.Username • @log.CreatedAt.ToString("dd.MM.yyyy HH:mm") • risc @log.RiskLevel.ToLower()</div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="activity-item">
+                        <div class="activity-icon client">S</div>
+                        <div>
+                            <div class="activity-title">Nu există loguri recente</div>
+                            <div class="activity-meta">Evenimentele vor apărea după utilizarea aplicației</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="panel dark-panel">
+            <div class="panel-header light">
+                <div>
+                    <h3>Analiză securitate</h3>
+                    <p>Indicatori calculați automat</p>
+                </div>
+            </div>
+
+            <div class="ai-box">
+                <div class="ai-circle">
+                    <span>AI</span>
+                </div>
+                <div>
+                    <div class="ai-title">Date pregătite pentru analiză</div>
+                    <div class="ai-text">
+                        Logurile de securitate sunt colectate automat și pot fi folosite pentru detectarea comportamentului suspect.
+                    </div>
+                </div>
+            </div>
+
+            <div class="security-metrics">
+                <div>
+                    <span>Clienți</span>
+                    <strong>@Model.ClientsCount</strong>
+                </div>
+                <div>
+                    <span>Facturi</span>
+                    <strong>@Model.InvoicesCount</strong>
+                </div>
+                <div>
+                    <span>Risc ridicat</span>
+                    <strong>@Model.HighRiskLogsCount</strong>
+                </div>
+            </div>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a class="primary-button action-link" asp-controller="Home" asp-action="Security">Vezi logurile de securitate</a>
+            }
+            else
+            {
+                <a class="primary-button action-link" asp-controller="Home" asp-action="Clients">Vezi date economice</a>
+            }
+        </div>
+    </section>
+</div>

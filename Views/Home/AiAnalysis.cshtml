@@ -1,0 +1,139 @@
+﻿@model SecureBusinessManager.Models.AiAnalysisViewModel
+
+@{
+    ViewData["Title"] = "Analiză AI";
+    ViewData["PageTitle"] = "Analiză comportamentală AI";
+}
+
+<div class="page-grid">
+    <section class="section-header-card ai-header">
+        <div>
+            <div class="section-badge">Inteligență artificială</div>
+            <h2>Analiză comportamentală și clasificare risc</h2>
+            <p>
+                Modulul procesează logurile de securitate printr-un script Python și calculează un scor de risc pentru fiecare utilizator.
+            </p>
+        </div>
+
+        <div class="header-actions">
+            <a class="secondary-button action-link" asp-controller="Home" asp-action="ExportAiReport">Export raport</a>
+            <a class="primary-button small-button action-link" asp-controller="Home" asp-action="AiAnalysis">Recalculează analiza</a>
+        </div>
+    </section>
+
+    <section class="stats-row">
+        <div class="stat-card">
+            <div class="stat-label">Loguri analizate</div>
+            <div class="stat-value">@Model.TotalLogs</div>
+            <div class="stat-trend positive">Motor: @Model.AnalysisEngine</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Utilizatori cu risc evaluat</div>
+            <div class="stat-value">@Model.UsersAnalyzed</div>
+            <div class="stat-trend positive">Grupare după username</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Utilizatori suspecți</div>
+            <div class="stat-value">@Model.SuspectUsers</div>
+            <div class="stat-trend danger">Scor de risc peste limită</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Scor mediu risc</div>
+            <div class="stat-value">@Model.AverageRiskScore%</div>
+            <div class="stat-trend warning">Calcul comportamental</div>
+        </div>
+    </section>
+
+    <section class="lower-grid">
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Rezultate analiză</h3>
+                    <p>Utilizatori cu activitate relevantă pentru evaluarea riscului</p>
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Utilizator</th>
+                        <th>Evenimente</th>
+                        <th>Loginuri eșuate</th>
+                        <th>Risc ridicat</th>
+                        <th>Risc mediu</th>
+                        <th>Scor risc</th>
+                        <th>Clasificare</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Results.Any())
+                    {
+                        foreach (var result in Model.Results)
+                        {
+                            <tr>
+                                <td>@result.Username</td>
+                                <td>@result.TotalEvents</td>
+                                <td>@result.FailedLogins</td>
+                                <td>@result.HighRiskEvents</td>
+                                <td>@result.MediumRiskEvents</td>
+                                <td>@result.RiskScore%</td>
+                                <td>
+                                    <span class="badge @(result.Classification == "Suspect" ? "danger-bg" : result.Classification == "Risc mediu" ? "warning-bg" : "success")">
+                                        @result.Classification
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7">Nu există suficiente loguri pentru analiză.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel dark-panel">
+            <div class="panel-header light">
+                <div>
+                    <h3>Motor de analiză</h3>
+                    <p>Evaluare comportamentală pe baza logurilor</p>
+                </div>
+            </div>
+
+            <div class="ai-box">
+                <div class="ai-circle">
+                    <span>AI</span>
+                </div>
+                <div>
+                    <div class="ai-title">@Model.AnalysisEngine</div>
+                    <div class="ai-text">
+                        Modelul calculează scorul în funcție de loginuri eșuate, evenimente cu risc mediu, risc ridicat și volum de activitate.
+                    </div>
+                </div>
+            </div>
+
+            <div class="security-metrics">
+                <div>
+                    <span>Login eșuat</span>
+                    <strong>+20</strong>
+                </div>
+                <div>
+                    <span>Risc mediu</span>
+                    <strong>+10</strong>
+                </div>
+                <div>
+                    <span>Risc ridicat</span>
+                    <strong>+25</strong>
+                </div>
+            </div>
+
+            <a class="primary-button action-link" asp-controller="Home" asp-action="Security">Vezi logurile sursă</a>
+        </div>
+    </section>
+</div>

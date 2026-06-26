@@ -1,0 +1,78 @@
+﻿@model List<SecureBusinessManager.Models.Invoice>
+
+@{
+    ViewData["Title"] = "Facturi";
+    ViewData["PageTitle"] = "Management facturi";
+}
+
+<div class="page-grid">
+    <section class="section-header-card">
+        <div>
+            <div class="section-badge">Documente financiare</div>
+            <h2>Facturi și plăți</h2>
+            <p>
+                Modulul gestionează facturile emise, statusul plăților și valorile economice asociate clienților.
+            </p>
+        </div>
+
+        <a class="primary-button small-button action-link" asp-controller="Home" asp-action="CreateInvoice">Factură nouă</a>
+    </section>
+
+    <section class="table-card">
+        <div class="table-header">
+            <div>
+                <h3>Facturi înregistrate</h3>
+                <p>Documente salvate în baza de date</p>
+            </div>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Număr</th>
+                    <th>Client</th>
+                    <th>Dată emitere</th>
+                    <th>Scadență</th>
+                    <th>Valoare</th>
+                    <th>Status</th>
+                    <th>Descriere</th>
+                    <th>Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var invoice in Model)
+                    {
+                        <tr>
+                            <td>@invoice.InvoiceNumber</td>
+                            <td>@invoice.Client?.Name</td>
+                            <td>@invoice.IssueDate.ToString("dd.MM.yyyy")</td>
+                            <td>@invoice.DueDate.ToString("dd.MM.yyyy")</td>
+                            <td>@invoice.Amount.ToString("N2") RON</td>
+                            <td>
+                                <span class="badge @(invoice.Status == "Plătită" ? "success" : invoice.Status == "Restantă" ? "danger-bg" : "warning-bg")">
+                                    @invoice.Status
+                                </span>
+                            </td>
+                            <td>@invoice.Description</td>
+                            <td>
+                                <div class="table-actions">
+                                    <a class="table-button details" asp-controller="Home" asp-action="InvoiceDetails" asp-route-id="@invoice.Id">Detalii</a>
+                                    <a class="table-button edit" asp-controller="Home" asp-action="EditInvoice" asp-route-id="@invoice.Id">Editează</a>
+                                    <a class="table-button delete" asp-controller="Home" asp-action="DeleteInvoice" asp-route-id="@invoice.Id">Șterge</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8">Nu există facturi înregistrate momentan.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+</div>

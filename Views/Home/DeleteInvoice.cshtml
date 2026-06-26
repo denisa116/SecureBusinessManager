@@ -1,0 +1,63 @@
+﻿@model SecureBusinessManager.Models.Invoice
+
+@{
+    ViewData["Title"] = "Ștergere factură";
+    ViewData["PageTitle"] = "Ștergere factură";
+}
+
+<div class="form-page">
+    <section class="section-header-card danger-zone">
+        <div>
+            <div class="section-badge danger-badge">Confirmare ștergere</div>
+            <h2>Sigur vrei să ștergi această factură?</h2>
+            <p>
+                Această acțiune va elimina factura din baza de date. Operația trebuie confirmată înainte de aplicare.
+            </p>
+        </div>
+
+        <a class="secondary-button action-link" asp-controller="Home" asp-action="Invoices">Înapoi la facturi</a>
+    </section>
+
+    <section class="details-card">
+        <div class="details-row">
+            <span>Număr factură</span>
+            <strong>@Model.InvoiceNumber</strong>
+        </div>
+
+        <div class="details-row">
+            <span>Client</span>
+            <strong>@Model.Client?.Name</strong>
+        </div>
+
+        <div class="details-row">
+            <span>Data emiterii</span>
+            <strong>@Model.IssueDate.ToString("dd.MM.yyyy")</strong>
+        </div>
+
+        <div class="details-row">
+            <span>Data scadenței</span>
+            <strong>@Model.DueDate.ToString("dd.MM.yyyy")</strong>
+        </div>
+
+        <div class="details-row">
+            <span>Valoare</span>
+            <strong>@Model.Amount.ToString("N2") RON</strong>
+        </div>
+
+        <div class="details-row">
+            <span>Status</span>
+            <strong>@Model.Status</strong>
+        </div>
+
+        <form asp-controller="Home" asp-action="ConfirmDeleteInvoice" method="post" class="delete-form">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="form-actions">
+                <a class="secondary-button action-link" asp-controller="Home" asp-action="Invoices">Anulează</a>
+                <button type="submit" class="danger-button">Șterge definitiv</button>
+            </div>
+        </form>
+    </section>
+</div>

@@ -1,0 +1,84 @@
+﻿@model SecureBusinessManager.Models.Transaction
+
+@{
+    ViewData["Title"] = "Editare tranzacție";
+    ViewData["PageTitle"] = "Editare tranzacție";
+}
+
+<div class="form-page">
+    <section class="section-header-card">
+        <div>
+            <div class="section-badge">Actualizare tranzacție</div>
+            <h2>Editare tranzacție</h2>
+            <p>
+                Modifică informațiile tranzacției selectate. Schimbările vor fi salvate în baza de date.
+            </p>
+        </div>
+
+        <a class="secondary-button action-link" asp-controller="Home" asp-action="Transactions">Înapoi la tranzacții</a>
+    </section>
+
+    <section class="form-card">
+        <form asp-controller="Home" asp-action="EditTransaction" method="post" class="app-form">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label asp-for="ClientId"></label>
+                    <select asp-for="ClientId" asp-items="ViewBag.Clients">
+                        <option value="">Alege clientul</option>
+                    </select>
+                    <span asp-validation-for="ClientId"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Type"></label>
+                    <select asp-for="Type">
+                        <option value="Încasare">Încasare</option>
+                        <option value="Plată">Plată</option>
+                    </select>
+                    <span asp-validation-for="Type"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Amount"></label>
+                    <input asp-for="Amount" type="number" step="0.01" placeholder="Ex: 3400" />
+                    <span asp-validation-for="Amount"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="TransactionDate"></label>
+                    <input asp-for="TransactionDate" type="date" min="2000-01-01" max="2100-12-31" />
+                    <span asp-validation-for="TransactionDate"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Status"></label>
+                    <select asp-for="Status">
+                        <option value="Confirmată">Confirmată</option>
+                        <option value="Verificare">Verificare</option>
+                        <option value="Respinsă">Respinsă</option>
+                    </select>
+                    <span asp-validation-for="Status"></span>
+                </div>
+
+                <div class="form-group full-width">
+                    <label asp-for="Description"></label>
+                    <input asp-for="Description" placeholder="Ex: Încasare parțială factură" />
+                    <span asp-validation-for="Description"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a class="secondary-button action-link" asp-controller="Home" asp-action="Transactions">Anulează</a>
+                <button type="submit" class="primary-button submit-button">Salvează modificările</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

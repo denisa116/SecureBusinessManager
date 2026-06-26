@@ -1,0 +1,130 @@
+﻿@model List<SecureBusinessManager.Models.SecurityLog>
+
+@{
+    ViewData["Title"] = "Securitate";
+    ViewData["PageTitle"] = "Monitorizare securitate";
+
+    var selectedRiskLevel = ViewBag.SelectedRiskLevel as string ?? "Toate";
+    var totalLogs = Model.Count;
+    var highRiskLogs = Model.Count(log => log.RiskLevel == "Ridicat");
+    var mediumRiskLogs = Model.Count(log => log.RiskLevel == "Mediu");
+    var lowRiskLogs = Model.Count(log => log.RiskLevel == "Scăzut");
+}
+
+<div class="page-grid">
+    <section class="section-header-card security-header">
+        <div>
+            <div class="section-badge">Control acces</div>
+            <h2>Loguri și evenimente de securitate</h2>
+            <p>
+                Sistemul înregistrează acțiunile importante realizate în aplicație și le clasifică pe niveluri de risc.
+            </p>
+        </div>
+
+        <div class="header-actions">
+            <a class="secondary-button action-link" asp-controller="Home" asp-action="ExportSecurityReport" asp-route-riskLevel="@selectedRiskLevel">Export raport</a>
+
+            <form asp-controller="Home" asp-action="CleanOldSystemLogs" method="post" class="inline-form">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="secondary-button clean-button">Curăță loguri vechi</button>
+            </form>
+
+            <a class="primary-button small-button action-link" asp-controller="Home" asp-action="SimulateSecurityIncident">Rulează scenariu securitate</a>
+        </div>
+    </section>
+
+    @if (TempData["SecurityMessage"] != null)
+    {
+        <section class="notice-card">
+            @TempData["SecurityMessage"]
+        </section>
+    }
+
+    <section class="stats-row">
+        <div class="stat-card">
+            <div class="stat-label">Evenimente afișate</div>
+            <div class="stat-value">@totalLogs</div>
+            <div class="stat-trend positive">Filtru: @selectedRiskLevel</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Risc scăzut</div>
+            <div class="stat-value">@lowRiskLogs</div>
+            <div class="stat-trend positive">Activitate normală</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Risc mediu</div>
+            <div class="stat-value">@mediumRiskLogs</div>
+            <div class="stat-trend warning">Necesită atenție</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Risc ridicat</div>
+            <div class="stat-value">@highRiskLogs</div>
+            <div class="stat-trend danger">Activitate suspectă</div>
+        </div>
+    </section>
+
+    <section class="filter-card">
+        <div>
+            <h3>Filtrare loguri</h3>
+            <p>Selectează nivelul de risc pentru evenimentele afișate.</p>
+        </div>
+
+        <div class="filter-actions">
+            <a class="filter-button @(selectedRiskLevel == "Toate" ? "active-filter" : "")" asp-controller="Home" asp-action="Security" asp-route-riskLevel="Toate">Toate</a>
+            <a class="filter-button @(selectedRiskLevel == "Scăzut" ? "active-filter" : "")" asp-controller="Home" asp-action="Security" asp-route-riskLevel="Scăzut">Scăzut</a>
+            <a class="filter-button @(selectedRiskLevel == "Mediu" ? "active-filter" : "")" asp-controller="Home" asp-action="Security" asp-route-riskLevel="Mediu">Mediu</a>
+            <a class="filter-button @(selectedRiskLevel == "Ridicat" ? "active-filter" : "")" asp-controller="Home" asp-action="Security" asp-route-riskLevel="Ridicat">Ridicat</a>
+        </div>
+    </section>
+
+    <section class="table-card">
+        <div class="table-header">
+            <div>
+                <h3>Evenimente recente</h3>
+                <p>Loguri salvate în baza de date</p>
+            </div>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Utilizator</th>
+                    <th>Eveniment</th>
+                    <th>Descriere</th>
+                    <th>Adresă IP</th>
+                    <th>Dată</th>
+                    <th>Risc</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var log in Model)
+                    {
+                        <tr>
+                            <td>@log.Username</td>
+                            <td>@log.EventType</td>
+                            <td>@log.Description</td>
+                            <td>@log.IpAddress</td>
+                            <td>@log.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                <span class="badge @(log.RiskLevel == "Ridicat" ? "danger-bg" : log.RiskLevel == "Mediu" ? "warning-bg" : "success")">
+                                    @log.RiskLevel
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6">Nu există evenimente pentru filtrul selectat.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+</div>

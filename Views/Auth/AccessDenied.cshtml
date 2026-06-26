@@ -1,0 +1,46 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acces interzis - SecureBusinessManager</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="auth-body">
+    <main class="auth-page">
+        <section class="auth-card">
+            <div class="auth-brand">
+                <div class="brand-icon">S</div>
+                <div>
+                    <div class="brand-name dark">SecureBusinessManager</div>
+                    <div class="brand-subtitle">Control acces</div>
+                </div>
+            </div>
+
+            <div class="auth-heading">
+                <h1>Acces interzis</h1>
+                <p>
+                    Contul tău nu are permisiunea necesară pentru a accesa această zonă a aplicației.
+                </p>
+            </div>
+
+            <a class="primary-button auth-button action-link" asp-controller="Home" asp-action="Index">Înapoi la dashboard</a>
+            <a class="secondary-button action-link" asp-controller="Auth" asp-action="Logout">Logout</a>
+        </section>
+
+        <section class="auth-side">
+            <div class="auth-side-card">
+                <div class="hero-badge">Roluri și permisiuni</div>
+                <h2>Zonele critice sunt disponibile doar pentru administrator</h2>
+                <p>
+                    Modulul de securitate și analiza AI sunt protejate prin autorizare pe bază de roluri.
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

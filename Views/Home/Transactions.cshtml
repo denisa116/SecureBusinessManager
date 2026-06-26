@@ -1,0 +1,76 @@
+﻿@model List<SecureBusinessManager.Models.Transaction>
+
+@{
+    ViewData["Title"] = "Tranzacții";
+    ViewData["PageTitle"] = "Tranzacții economice";
+}
+
+<div class="page-grid">
+    <section class="section-header-card">
+        <div>
+            <div class="section-badge">Flux financiar</div>
+            <h2>Monitorizarea tranzacțiilor</h2>
+            <p>
+                Această zonă urmărește operațiunile financiare și permite identificarea rapidă a tranzacțiilor neobișnuite.
+            </p>
+        </div>
+
+        <a class="primary-button small-button action-link" asp-controller="Home" asp-action="CreateTransaction">Tranzacție nouă</a>
+    </section>
+
+    <section class="table-card">
+        <div class="table-header">
+            <div>
+                <h3>Tranzacții înregistrate</h3>
+                <p>Operațiuni financiare salvate în baza de date</p>
+            </div>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Client</th>
+                    <th>Tip</th>
+                    <th>Valoare</th>
+                    <th>Dată</th>
+                    <th>Status</th>
+                    <th>Descriere</th>
+                    <th>Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var transaction in Model)
+                    {
+                        <tr>
+                            <td>@transaction.Client?.Name</td>
+                            <td>@transaction.Type</td>
+                            <td>@transaction.Amount.ToString("N2") RON</td>
+                            <td>@transaction.TransactionDate.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                <span class="badge @(transaction.Status == "Confirmată" ? "success" : transaction.Status == "Respinsă" ? "danger-bg" : "warning-bg")">
+                                    @transaction.Status
+                                </span>
+                            </td>
+                            <td>@transaction.Description</td>
+                            <td>
+                                <div class="table-actions">
+                                    <a class="table-button details" asp-controller="Home" asp-action="TransactionDetails" asp-route-id="@transaction.Id">Detalii</a>
+                                    <a class="table-button edit" asp-controller="Home" asp-action="EditTransaction" asp-route-id="@transaction.Id">Editează</a>
+                                    <a class="table-button delete" asp-controller="Home" asp-action="DeleteTransaction" asp-route-id="@transaction.Id">Șterge</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7">Nu există tranzacții înregistrate momentan.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+</div>

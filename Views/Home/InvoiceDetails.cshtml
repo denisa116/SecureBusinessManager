@@ -1,0 +1,98 @@
+﻿@model SecureBusinessManager.Models.Invoice
+
+@{
+    ViewData["Title"] = "Detalii factură";
+    ViewData["PageTitle"] = "Detalii factură";
+}
+
+<div class="form-page">
+    <section class="section-header-card">
+        <div>
+            <div class="section-badge">Document financiar</div>
+            <h2>@Model.InvoiceNumber</h2>
+            <p>
+                Informații complete despre factura selectată și clientul asociat acesteia.
+            </p>
+        </div>
+
+        <div class="header-actions">
+            <a class="secondary-button action-link" asp-controller="Home" asp-action="Invoices">Înapoi</a>
+            <a class="primary-button small-button action-link" asp-controller="Home" asp-action="EditInvoice" asp-route-id="@Model.Id">Editează</a>
+        </div>
+    </section>
+
+    <section class="client-profile-grid">
+        <div class="details-card">
+            <div class="details-row">
+                <span>Număr factură</span>
+                <strong>@Model.InvoiceNumber</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Client</span>
+                <strong>@Model.Client?.Name</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Data emiterii</span>
+                <strong>@Model.IssueDate.ToString("dd.MM.yyyy")</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Data scadenței</span>
+                <strong>@Model.DueDate.ToString("dd.MM.yyyy")</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Valoare</span>
+                <strong>@Model.Amount.ToString("N2") RON</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Status</span>
+                <strong>@Model.Status</strong>
+            </div>
+
+            <div class="details-row">
+                <span>Descriere</span>
+                <strong>@Model.Description</strong>
+            </div>
+        </div>
+
+        <div class="panel dark-panel">
+            <div class="panel-header light">
+                <div>
+                    <h3>Indicator factură</h3>
+                    <p>Evaluare financiară rapidă</p>
+                </div>
+            </div>
+
+            <div class="security-metrics">
+                <div>
+                    <span>Status plată</span>
+                    <strong>@Model.Status</strong>
+                </div>
+                <div>
+                    <span>Valoare totală</span>
+                    <strong>@Model.Amount.ToString("N0") RON</strong>
+                </div>
+                <div>
+                    <span>Client asociat</span>
+                    <strong>@Model.Client?.Name</strong>
+                </div>
+            </div>
+
+            <div class="ai-box">
+                <div class="ai-circle">
+                    <span>FI</span>
+                </div>
+                <div>
+                    <div class="ai-title">Factură monitorizată</div>
+                    <div class="ai-text">
+                        Datele financiare pot fi folosite ulterior pentru rapoarte, urmărirea plăților și analiză economică.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
